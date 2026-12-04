@@ -2,8 +2,8 @@
 import datetime as _dt
 _year = _dt.date.today().year
 
-SPEC_DOC = f"""PyInstaller spec
-Developed by www.3SVerse.com \u00a9 {_year}
+SPEC_DOC = f"""PyInstaller spec (PySide6/Qt build)
+Developed by www.3SVerse.com © {_year}
 Build command: pyinstaller VDS_Xls_To_Xlsx.spec
 """
 
@@ -15,25 +15,31 @@ a = Analysis(
     pathex=['.'],
     binaries=[],
     datas=[
-        ('native_titlebar.py', '.'),
+        ('splash.png', '.'),
+        ('runtime_guard.py', '.'),
         ('assets', 'assets'),
         ('VDS_icon.ico', '.'),
         ('VDS_Logo.png', '.'),
-        ('theme_manager.py', '.'),
-        ('logo_handler.py', '.'),
-        ('header_manager.py', '.'),
+        ('theme_manager_qt.py', '.'),
+        ('header_manager_qt.py', '.'),
+        ('native_titlebar_qt.py', '.'),
     ],
     hiddenimports=[
-        'tkinter',
-        '_tkinter',
+        'boot_splash_qt',
+        'PySide6',
+        'PySide6.QtCore',
+        'PySide6.QtGui',
+        'PySide6.QtWidgets',
+        'shiboken6',
         'win32com',
         'win32com.client',
         'pythoncom',
         'pywintypes',
         'PIL',
-        'theme_manager',
-        'logo_handler',
-        'header_manager',
+        'theme_manager_qt',
+        'header_manager_qt',
+        'native_titlebar_qt',
+        'runtime_guard',
     ],
     hookspath=[],
     hooksconfig={},
@@ -41,6 +47,8 @@ a = Analysis(
     excludedimports=[
         'doctest',
         'pdb',
+        'tkinter',
+        '_tkinter',
         'pyautogui',
         'selenium',
         'pandas',
@@ -72,6 +80,9 @@ a = Analysis(
         'ipython',
         'jupyter',
         'notebook',
+        'PyQt6',
+        'PyQt5',
+        'PySide2',
     ],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
