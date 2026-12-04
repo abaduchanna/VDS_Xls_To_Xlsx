@@ -18,7 +18,7 @@ a = Analysis(
         ('splash.png', '.'),
         ('runtime_guard.py', '.'),
         ('assets', 'assets'),
-        ('VDS_icon.ico', '.'),
+        ('VDS_Xls_To_Xlsx.ico', '.'),
         ('VDS_Logo.png', '.'),
         ('theme_manager_qt.py', '.'),
         ('header_manager_qt.py', '.'),
@@ -122,5 +122,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='VDS_icon.ico',
+    icon='VDS_Xls_To_Xlsx.ico',
 )
